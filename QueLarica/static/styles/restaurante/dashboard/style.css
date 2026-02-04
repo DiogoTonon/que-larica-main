@@ -1,0 +1,446 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+
+/* Dashboard Restaurante */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Container principal */
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Barra lateral */
+.sidebar {
+    width: 250px;
+    background-color: rgb(23, 93, 151);
+    color: white;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.sidebar-header {
+    padding: 20px;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar-nav li {
+    padding: 20px;
+    border-bottom: 1px solid rgb(20, 106, 177);
+}
+
+.sidebar-nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.sidebar-nav a:hover {
+    background-color:  rgb(20, 106, 177);
+    border-radius: 5px;
+    padding-left: 10px;
+    transition: all 0.2s ease;
+}
+
+/* Conteúdo principal */
+.main-content {
+    flex: 1;
+    background: url('/static/img/dashboard/backgroud.png') no-repeat center center fixed;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.main-content h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+/* Contêiner itens restaurante */
+.menu-container {
+    margin: 0 auto;
+    max-width: 1000px;
+    padding: 20px;
+    background-color: rgb(20, 106, 177, 0.2);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.menu-container h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.itens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.caixa-pesq {
+    display: flex;
+    justify-content: center; /* centraliza horizontalmente */
+    gap: 10px; /* espaço entre os botões */
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+.caixa-pesq input {
+    border-radius: 25px;
+    border: 0;
+    width: 260px;
+    height: 30px;
+    text-align: center;
+}
+
+/* Cartões de produto */
+.produto-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.produto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.produto-conteudo {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.produto-conteudo h2 {
+    font-size: 1.5rem;
+    margin: 0 0 10px;
+    color: #2c3e50;
+}
+
+.produto-conteudo .preco {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #27ae60;
+    margin-bottom: 10px;
+}
+
+.produto-conteudo .descricao {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+}
+
+/* Imagem do produto */
+.produto-imagem-wrapper {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.produto-imagem {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* Botão excluir */
+.botoes-ee {
+    display: flex;
+    justify-content: center; /* centraliza horizontalmente */
+    gap: 10px; /* espaço entre os botões */
+    margin-top: auto;
+  }
+
+.btn-excluir {
+    padding: 10px 20px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-excluir:hover {
+    background-color: #c0392b;
+}
+
+
+
+.btn-editar {
+    padding: 5px 15px;
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-editar:hover {
+    background-color: #1b74e4;
+}
+
+.mensagem-vazia {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #555;
+}
+
+/* Contêiner do formulário */
+.form-container {
+    margin: 0 auto;
+    max-width: 600px;
+    padding: 20px;
+    background: rgb(20, 106, 177, 0.2);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.form-container h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+
+/* Mensagem de erro */
+.error-message {
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 5px;
+}
+
+/* Formulário */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Campos de entrada */
+.form-group {
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    color: #34495e;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #2196F3;
+    outline: none;
+    box-shadow: 0 0 5px rgba(33, 150, 243, 0.5);
+}
+
+/* Botão */
+.button {
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 1rem;
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.button:hover {
+    background-color: #1b74e4;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.button-cancelar {
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 1rem;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.button-cancelar:hover {
+    background-color: #c0392b;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Texto de placeholder */
+input::placeholder,
+textarea::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 15px;
+    }
+
+    .button {
+        font-size: 0.9rem;
+    }
+}
+
+
+.btn-excluir {
+    background-color: #e74c3c;  /* Vermelho */
+    color: #fff;               /* Texto branco */
+    border: none;              /* Sem borda */
+    padding: 5px 10px;         /* Espaçamento interno */
+    border-radius: 5px;        /* Cantos arredondados */
+    cursor: pointer;           /* Cursor de mão */
+    transition: background-color 0.3s ease;
+}
+
+.btn-excluir:hover {
+    background-color: #c0392b; /* Vermelho mais escuro no hover */
+}
+
+/* Estilo específico para os pedidos recebidos */
+.pedidos-container {
+    background: rgba(33, 150, 243, 0.2);
+    padding: 20px;
+    margin: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.pedidos-container h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.pedidos-container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pedidos-container ul li {
+    background: rgba(33, 150, 243);
+    font-weight: bold;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    font-size: 0.9rem;
+    transition: all 0.2s ease-in-out; /* Adiciona transição para todas as propriedades */
+}
+
+.pedidos-container ul li:hover { 
+    transform: scale(1.01); /* Expanda ligeiramente */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Aumenta a sombra */
+}
+
+.pedidos-container p {
+    margin: 10px 0;
+    color: #555;
+}
+
+.pedidos-container .pedido-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px; /* Espaçamento entre os botões */
+}
+
+.pedidos-container .pedido-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    flex: 1; /* Faz com que os botões tenham o mesmo tamanho */
+    font-weight: bold;
+}
+
+.pedidos-container .pedido-actions .pedido-aceitar {
+    background-color: #4CAF50; /* Verde para confirmar */
+    color: white;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.pedidos-container .pedido-actions .pedido-aceitar:hover {
+    background-color: #388E3C;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.pedidos-container .pedido-actions .pedido-recusar {
+    background-color: #F44336; /* Vermelho para recusar */
+    color: white;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.pedidos-container .pedido-actions .pedido-recusar:hover {
+    background-color: #D32F2F;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.pedidos-container .entrega-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    flex: 1; /* Faz com que os botões tenham o mesmo tamanho */
+    font-weight: bold;
+}
+
+.pedidos-container .entrega-actions .enviar-entrega {
+    background-color: #FF9800;
+    color: rgb(255, 255, 255);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.pedidos-container .entrega-actions .enviar-entrega:hover {
+    background-color: #a56e1c;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}

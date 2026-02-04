@@ -1,0 +1,159 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body, html {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('/static/img/home/background.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.container {
+    width: 700px;
+    height: 700px;
+    padding: 20px;
+    background-color: rgba(33, 150, 243, 0.2); 
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.5s ease;
+    position: relative;
+}
+
+.return-button {
+    background-image: url('/static/img/home/return.png'); 
+    background-size: 30%;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    border: none;
+    color: transparent; 
+    width: 120px; 
+    height: 40px; 
+    cursor: pointer;
+    transition: opacity 0.5s ease;
+    opacity: 1; 
+    position: absolute;
+    top: 35px;
+    left: 10px; 
+}
+
+.logo img {
+    max-width: 200px; 
+}
+
+h1 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+#cadastroRestauranteForm {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    gap: 20px; 
+}
+
+#cadastroRestauranteForm .form-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+#cadastroRestauranteForm label {
+    font-size: 16px;
+    color: #555;
+    width: 30%; 
+    text-align: right; 
+    font-weight: bold; 
+}
+
+#cadastroRestauranteForm input, 
+#cadastroRestauranteForm select {
+    width: 100%; 
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#cadastroRestauranteForm button {
+    padding: 10px 15px;
+    background-color: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 40%; 
+    margin: 0; 
+    align-self: flex-end; 
+}
+
+#cadastroRestauranteForm button:hover {
+    background-color: #1b4466;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.alerts { /* Fixa os popups na tela */
+    
+    top: 20px;
+    right: 20px;
+    z-index: 1050; /* Mantém acima de outros elementos */
+    display: flex;
+    flex-direction: column; /* Alinha as mensagens na vertical */
+    gap: 10px; /* Espaço entre as mensagens */
+}
+
+.alert-success {
+    padding: 7px 10px;
+    background: rgba(76, 175, 80); 
+    animation: fadeIn 0.5s ease, fadeOut 0.5s ease 2.5s;
+    margin-left: 50px;
+    margin-right: 50px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    text-align: center;
+    color: white;
+}
+
+.hide {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease, visibility 0s 1s; /* Fade out com transição suave */
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+

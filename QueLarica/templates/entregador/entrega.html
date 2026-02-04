@@ -1,0 +1,27 @@
+{% extends 'entregador/dashboard.html' %}
+
+{% block content %}
+    {% for pedido in pedidos %}
+    <div class="entrega-concluir-container">
+        <h2>Pedido #{{ pedido.id }}</h2>
+        <p><strong>Cliente:</strong> {{ pedido.cliente.nome }}</p>
+        <p><strong>Endereço do Cliente:</strong> {{ pedido.cliente.endereco }}</p>
+        <p><strong>Status:</strong> {{ pedido.status }}</p>
+    
+        <p><strong>Itens:</strong></p>
+        <ul>
+            {% for item in pedido.itens %}
+                <li>{{ item.quantidade }}x {{ item.produto_nome }} - R$ {{ "%.2f"|format(item.subtotal) }}</li>
+            {% endfor %}
+        </ul>
+        <p><strong>Total:</strong> R$ {{ "%.2f"|format(pedido.total) }}</p>
+
+        {% if pedido.status == 'Em Transporte' %}
+        <form method="POST" action="{{ url_for('finalizar_entrega') }}">
+            <input type="hidden" name="pedido_id" value="{{ pedido.id }}">
+            <button type="submit" class="pedido-finalizar">Finalizar Entrega</button>
+        </form>
+        {% endif %}
+    </div>
+    {% endfor %}
+{% endblock %}
